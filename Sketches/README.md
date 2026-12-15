@@ -12,7 +12,7 @@ Each Silhouette is visual record that can be compared by shape. There could be m
 
 This view layers many silhouettes on top of one another and places the collection’s average shape in the center. A tight cluster of outlines may suggest that many silhouettes have similar shapes; a wide spread may suggest more variation. The sketch explores the overall range of shapes in the collection.
 
-![My sketch](Sketches/idea-1.jpeg)
+
 
 
 
@@ -20,7 +20,7 @@ This view layers many silhouettes on top of one another and places the collectio
 
 This view uses a colored square to represent each pair of silhouettes. Silhouettes are arranged by their machine-learning groups, so patterns of similar or different shapes may appear as blocks. A color key explains what the colors mean. This view can help show whether silhouettes in the same group are also similar to one another.
 
-![My sketch](Sketches/idea-2.jpeg)
+
 
 
 
@@ -28,5 +28,5 @@ This view uses a colored square to represent each pair of silhouettes. Silhouett
 
 This view arranges real silhouettes from closest to farthest from their group’s average shape. It shows which examples are most similar to the average and which differ most according to the dot-position measurements. “Unusual” means far from the average shape; it does not mean historically unusual.
 
-![My sketch](Sketches/idea-3.jpeg)
+
 
