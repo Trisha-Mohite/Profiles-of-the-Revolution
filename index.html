@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Do all these people look the same?</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@500;700&family=IM+Fell+English:ital@0;1&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+      :root {
+        --ink: #14110e;
+        --pl: #e6e1d4;
+        --br: #d4af58;
+        --ox: #5b1126;
+        --h: "Antonio", "Arial Narrow", sans-serif;
+        --s: "Source Serif 4", Georgia, serif;
+        --f: "IM Fell English", Georgia, serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--pl);
+        color: var(--ink);
+        font: 1.05rem/1.6 var(--s);
+      }
+
+      .ov {
+        display: block;
+        position: relative;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 3px solid var(--br);
+        background: var(--pl);
+        aspect-ratio: 4/5;
+        box-shadow: 0 0 0 2px var(--ink);
+      }
+
+      .ov img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .cp img {
+        position: absolute;
+        inset: 0;
+        opacity: .35;
+        mix-blend-mode: multiply;
+      }
+
+      .cp {
+        background: var(--pl);
+        border: 3px solid var(--br);
+        box-shadow: 0 0 0 2px var(--ink);
+      }
+
+      .wall {
+        background: radial-gradient(ellipse at 50% 15%, #82203f, #5b1126 55%, #34071a);
+        position: relative;
+        overflow: hidden;
+        overflow-x: hidden;
+        padding: 70px 0 26px;
+        min-height: 640px;
+      }
+
+      /* Velvet damask texture, only on the maroon areas */
+.wall::before,
+.game::before,
+.bk::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url('Reference.jpg') center top / 460px auto repeat;
+  mix-blend-mode: screen;
+  opacity: .4;
+}
+
+/* card backs: smaller pattern, slightly stronger */
+.bk::before {
+  background-size: 200px auto;
+  opacity: .5;
+}
+
+/* keep content above the texture */
+.bk {
+  position: relative;
+  overflow: hidden;
+}
+
+.bk svg {
+  position: relative;
+  z-index: 1;
+}
+
+.lane {
+  position: relative;
+  z-index: 1;
+}
+
+.game .in {
+  position: relative;
+  z-index: 1;
+}
+
+      .wall::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background: repeating-linear-gradient(105deg, rgba(255,255,255,.035) 0 2px, transparent 2px 6px);
+      }
+
+      nav {
+        position: absolute;
+        top: 16px;
+        right: 24px;
+        z-index: 3;
+        display: flex;
+        gap: 22px;
+        font: 1.15rem var(--f);
+      }
+
+      nav a {
+        color: var(--pl);
+        text-decoration: none;
+        border-bottom: 2px solid transparent;
+      }
+
+      nav a:hover,
+      nav a.on {
+        border-color: var(--pl);
+      }
+
+      .lane {
+        display: flex;
+        gap: 18px;
+        width: max-content;
+        margin-bottom: 18px;
+        animation: dr 90s linear infinite;
+      }
+
+      .lane:nth-of-type(even) {
+        animation-direction: reverse;
+        margin-left: -90px;
+      }
+
+      .lane:hover {
+        animation-play-state: paused;
+      }
+
+      .lane .ov {
+        width: 118px;
+        transition: transform .25s;
+      }
+
+      .lane .ov:hover {
+        transform: scale(1.18) rotate(-3deg);
+        z-index: 2;
+      }
+
+      @keyframes dr {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      .title {
+        position: absolute;
+        z-index: 2;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: min(820px, 90%);
+        background: var(--pl);
+        border: 4px solid var(--br);
+        box-shadow: 0 0 0 3px var(--ink), 16px 16px 0 3px #1f050d;
+        padding: 30px 34px 26px;
+        pointer-events: none;
+      }
+
+      h1 {
+        font: 700 clamp(2.6rem, 9.5vw, 6.4rem)/.92 var(--h);
+        text-transform: uppercase;
+        margin: 0 0 14px;
+        letter-spacing: -.005em;
+      }
+
+      h1 span {
+        color: var(--ox);
+      }
+
+      .title p {
+        margin: 0;
+        font: italic 1.3rem/1.35 var(--f);
+        max-width: 560px;
+      }
+
+      .in {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      .intro {
+        padding: 70px 0 10px;
+        font: 400 clamp(2rem, 5.5vw, 3.6rem)/1.05 var(--f);
+        max-width: 760px;
+      }
+
+      .intro em {
+        color: var(--ox);
+      }
+
+      .lead {
+        max-width: 520px;
+        margin: 18px 0 0;
+        font-size: 1.05rem;
+      }
+
+      /* NEW: Game lead-in section */
+      .game-lead {
+        text-align: center;
+        padding: 24px 0 32px;
+        border-top: 1px solid var(--br);
+        border-bottom: 1px solid var(--br);
+        margin: 0 auto 40px;
+        max-width: 760px;
+      }
+
+      .game-lead p {
+        margin: 8px 0;
+        font: italic 1.2rem/1.5 var(--f);
+        color: var(--ox);
+      }
+
+      .game-lead .divider {
+        width: 80px;
+        height: 2px;
+        background: var(--br);
+        margin: 16px auto;
+      }
+
+      h2 {
+        font: 700 clamp(2rem, 6vw, 3.4rem)/.95 var(--h);
+        text-transform: uppercase;
+        margin: 0 0 8px;
+      }
+
+      .sub {
+        margin: 0 0 24px;
+        font: italic 1.2rem/1.4 var(--f);
+        max-width: 620px;
+      }
+
+      .sec {
+        padding: 56px 0;
+      }
+
+      .row {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 30px;
+      }
+
+      .row h3 {
+        font: italic 400 1.3rem var(--f);
+        margin: 0 0 8px;
+      }
+
+      .strip {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+      }
+
+      .strip .ov {
+        animation: pop .45s backwards;
+        transition: transform .8s cubic-bezier(.7, 0, .2, 1);
+      }
+
+      .strip .ov:nth-child(1) {
+        --k: -2;
+        animation-delay: 0s;
+      }
+
+      .strip .ov:nth-child(2) {
+        --k: -1;
+        animation-delay: .06s;
+      }
+
+      .strip .ov:nth-child(3) {
+        --k: 0;
+        animation-delay: .12s;
+      }
+
+      .strip .ov:nth-child(4) {
+        --k: 1;
+        animation-delay: .18s;
+      }
+
+      .strip .ov:nth-child(5) {
+        --k: 2;
+        animation-delay: .24s;
+      }
+
+      .strip.sk .ov {
+        transform: translateX(calc(var(--k) * -1 * (100% + 14px)));
+        mix-blend-mode: multiply;
+      }
+
+      @keyframes pop {
+        from {
+          transform: scale(.7) rotate(-6deg);
+          opacity: 0;
+        }
+      }
+
+      .rb {
+        flex: none;
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        border: 2px solid var(--ink);
+        background: none;
+        font-size: 1.4rem;
+        cursor: pointer;
+        display: block;
+        margin: 0 0 10px;
+        color: var(--ink);
+        transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+      }
+
+      .rb:hover {
+        background: var(--ink);
+        color: var(--pl);
+        transform: translateY(-4px);
+      }
+
+      .rb:active {
+        transform: translateY(0);
+      }
+
+      .rb.on {
+        background: var(--ox);
+        border-color: var(--ox);
+        color: var(--pl);
+      }
+
+      .cap {
+        font: italic 1.05rem var(--f);
+        margin: -14px 0 24px;
+        min-height: 1.5em;
+        color: var(--ox);
+      }
+
+      /* ===== CLUSTERS GRID (Six clusters section) ===== */
+      .groups {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: clamp(6px, 1vw, 12px);
+        margin-top: clamp(8px, 1.5vh, 14px);
+        width: 100%;
+        justify-content: center;
+      }
+
+      .groups > div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: clamp(3px, 0.6vh, 6px);
+      }
+
+      .groups .ov { box-shadow: 0 0 0 2px var(--ink); }
+
+      /* Gold ring - filled dot like a hanging pin */
+      .groups .ring {
+        width: clamp(20px, 3vw, 32px);
+        height: clamp(20px, 3vw, 32px);
+        margin: 0 auto clamp(4px, 0.6vh, 8px);
+      }
+      .groups .ring-dot {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: var(--br);
+        box-shadow: 0 0 0 2px var(--ink), inset 0 -2px 4px rgba(0,0,0,0.3);
+      }
+
+      /* Cluster average composite - ghosted average profile on cream */
+      .groups .big {
+        width: clamp(70px, 10vw, 110px);
+        border-width: 3px;
+        margin-bottom: clamp(4px, 0.6vh, 8px);
+      }
+      .groups .cp {
+        background: #f3ecdc;
+        border: 3px solid var(--br);
+        box-shadow: 0 0 0 2px var(--ink);
+      }
+      .groups .cp img {
+        opacity: .25;
+        mix-blend-mode: multiply;
+      }
+
+      /* 2x2 grid for 4 representatives */
+      .groups .reps-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: clamp(3px, 0.5vw, 6px);
+        width: 100%;
+        margin-bottom: clamp(4px, 0.6vh, 8px);
+      }
+      .groups .rep {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4/5;
+        border-width: 2px;
+        box-shadow: 0 0 0 2px var(--ink);
+      }
+
+      .groups b { font: 500 clamp(0.8rem, 1vw, 0.95rem) var(--h); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ox); text-align: center; margin-top: clamp(6px, 0.8vh, 8px); }
+
+      /* Cluster description */
+      .groups .desc {
+        font: italic 400 clamp(0.8rem, 0.9vw, 0.9rem)/1.25 var(--f);
+        color: var(--ink);
+        text-align: center;
+        margin-top: clamp(4px, 0.5vh, 6px);
+        max-width: 100%;
+        line-height: 1.3;
+      }
+
+      @media (max-width: 760px) { .groups { grid-template-columns: repeat(3, 1fr); } }
+
+      .game {
+        background: radial-gradient(ellipse at 50% 0, #5b1126, #34071a 60%, #1f050d);
+        color: var(--pl);
+        padding: 70px 0 80px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .game h2 {
+        background: linear-gradient(180deg, #f6e3a1, #d4af58 50%, #98731f);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        font-size: clamp(2.6rem, 9vw, 5.6rem);
+      }
+
+      .game .sub {
+        color: var(--pl);
+      }
+
+      .gl {
+        display: flex;
+        gap: 40px;
+        flex-wrap: wrap;
+        align-items: flex-start;
+      }
+
+      .gm {
+        flex: 1 1 440px;
+        max-width: 620px;
+      }
+
+      .board {
+        display: grid;
+        gap: 10px;
+      }
+
+      .card {
+        position: relative;
+        aspect-ratio: 1;
+        border: 0;
+        padding: 0;
+        background: none;
+        cursor: pointer;
+        perspective: 700px;
+      }
+
+      .card i {
+        position: absolute;
+        inset: 0;
+        transition: transform .4s;
+        transform-style: preserve-3d;
+      }
+
+      .card.f i,
+      .card.m i {
+        transform: rotateY(180deg);
+      }
+
+      .card u {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+      }
+
+      .bk {
+        background: radial-gradient(circle at 50% 40%, #5b1126, #25060f);
+        border: 2px solid var(--br);
+        color: var(--br);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .bk svg {
+        position: relative;
+        z-index: 1;
+      }
+
+      .bk svg {
+        width: 46%;
+        opacity: .6;
+      }
+
+      .card:hover .bk {
+        border-color: var(--pl);
+      }
+
+      .fr {
+        transform: rotateY(180deg);
+        background: var(--pl);
+        padding: 7%;
+      }
+
+      .fr .ov {
+        width: 100%;
+        box-shadow: none;
+      }
+
+      .card.m .fr {
+        background: var(--br);
+      }
+
+      .card.m .ov {
+        border-color: var(--ink);
+      }
+
+      .card:focus-visible {
+        outline: 3px solid #fff;
+      }
+
+      .win .card {
+        animation: wob .7s;
+      }
+
+      @keyframes wob {
+        40% {
+          transform: scale(1.08) rotate(3deg);
+        }
+      }
+
+      .sc {
+        display: flex;
+        gap: 14px;
+        align-items: baseline;
+        margin-top: 20px;
+        font: 1.3rem var(--f);
+      }
+
+      .sc b {
+        font: 700 3rem/1 var(--h);
+        color: var(--br);
+      }
+
+      .st {
+        min-height: 2em;
+        margin: 6px 0 0;
+        font: italic 1.2rem var(--f);
+      }
+
+      .st button {
+        font: inherit;
+        margin-left: 10px;
+        padding: 2px 14px;
+        border: 2px solid var(--br);
+        border-radius: 12px;
+        background: var(--br);
+        cursor: pointer;
+      }
+
+      .ct {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 250px;
+      }
+
+      .pill {
+        font: 600 1.15rem var(--s);
+        text-align: left;
+        padding: 10px 16px;
+        border: 2px solid var(--br);
+        border-radius: 14px;
+        background: none;
+        color: var(--pl);
+        cursor: pointer;
+      }
+
+      .pill small {
+        display: block;
+        font: italic .95rem var(--f);
+        opacity: .8;
+        font-weight: 400;
+      }
+
+      .pill.on {
+        background: var(--pl);
+        color: var(--ink);
+      }
+
+      .go {
+        background: var(--br);
+        color: var(--ink);
+        font: 700 1.5rem var(--h);
+        text-transform: uppercase;
+        text-align: center;
+        margin-bottom: 10px;
+      }
+
+      .tg {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        margin-top: 10px;
+        font: italic .95rem/1.3 var(--f);
+        opacity: .9;
+      }
+
+      .tg svg {
+        width: 84px;
+        flex: none;
+      }
+
+      .foot {
+        padding: 70px 24px 50px;
+        font-size: .95rem;
+        max-width: 980px;
+        margin: 0 auto;
+      }
+
+      .foot h2 {
+        font-size: clamp(3rem, 13vw, 9rem);
+        color: var(--ox);
+        margin-bottom: 40px;
+      }
+
+      .foot .strip {
+        margin-bottom: 44px;
+        gap: 10px;
+      }
+
+      .foot a {
+        color: var(--ink);
+      }
+
+      .pc {
+        max-width: 820px;
+      }
+
+      .pc h3 {
+        font: 700 clamp(1.6rem, 4vw, 2.3rem)/1 var(--h);
+        text-transform: uppercase;
+        margin: 44px 0 12px;
+        color: var(--ox);
+      }
+
+      .pc ol {
+        padding-left: 1.3em;
+      }
+
+      /* ===== SCATTER PLOT ===== */
+      .fig { margin: 16px 0 8px; background: #f3ecdc; border: 3px solid var(--br); box-shadow: 0 0 0 2px var(--ink); padding: 10px; }
+      .fig svg { width: 100%; max-width: 900px; margin: 0 auto; height: auto; display: block; }
+      .fc { font: italic 400 1rem/1.4 var(--f); margin-top: 6px; text-align: center; color: var(--ink); }
+
+      /* ===== TIERS (Easy, Medium, Hard circles) ===== */
+      .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 22px 0; justify-content: center; }
+      .tiers > div { display: flex; flex-direction: column; align-items: center; }
+      .tiers h4 { font: 700 1.7rem var(--h); text-transform: uppercase; margin: 0 0 6px; color: var(--ox); text-align: center; }
+      .tiers p { font-size: .95rem; margin: 8px 0 0; text-align: center; }
+      .tiers svg { width: 100%; max-width: 300px; aspect-ratio: 1; margin: 0 auto; display: block; background: #f3ecdc; border: 2px solid var(--ink); }
+
+      /* NEW: Thank you section on Process page */
+      .thanks {
+        text-align: center;
+        padding: 40px 0 20px;
+        font: italic 1.3rem/1.5 var(--f);
+        color: var(--ox);
+        border-top: 1px solid var(--br);
+        margin-top: 40px;
+      }
+
+      .thanks a {
+        display: inline-block;
+        margin-top: 16px;
+        font: 1.1rem var(--s);
+        color: var(--br);
+        text-decoration: none;
+        border-bottom: 2px solid transparent;
+      }
+
+      .thanks a:hover {
+        border-color: var(--br);
+      }
+
+      @media (max-width: 760px) {
+        .tiers { grid-template-columns: 1fr; }
+      }
+
+      @media (max-width: 760px) {
+        .strip { gap: 6px; }
+        .strip.sk .ov { transform: translateX(calc(var(--k) * -1 * (100% + 6px))); }
+        .rb { width: 42px; height: 42px; }
+        .ct { width: 100%; flex-direction: row; flex-wrap: wrap; }
+        .pill { flex: 1; }
+        .go, .tg { flex: 1 1 100%; }
+        .lane .ov { width: 84px; }
+        .wall { min-height: 560px; }
+        .title { padding: 20px; box-shadow: 8px 8px 0 var(--ink); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .lane, .strip .ov, .win .card { animation: none; }
+        .card i, .strip .ov { transition: none; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="wall">
+      <nav>
+        <a href="#" class="on" id="n1">Main</a>
+        <a href="#process" id="n2">Process</a>
+      </nav>
+
+      <div class="lane"></div>
+      <div class="lane"></div>
+      <div class="lane"></div>
+      <div class="lane"></div>
+
+      <div class="title">
+        <h1>
+          Do all these people look the
+          <span>same?</span>
+        </h1>
+
+        <p>
+          1,833 portraits. Before cameras, this is how a face got saved. Did every sitter really look so similar?
+        </p>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="in">
+        <p class="intro">
+          1,833 silhouettes.
+          <em>How many different faces?</em>
+        </p>
+
+        <div class="row" style="align-items: center; gap: 32px; margin-bottom: 40px; flex-wrap: wrap;">
+          <p class="lead" style="flex: 1 1 300px; margin: 0; font-size: 1.15rem; line-height: 1.7;">
+            The Smithsonian Revolutionary Era Silhouettes collection features 1,833 historical silhouette portraits of individuals from the American Revolutionary era. These profile portraits offer a glimpse into how people were represented during the late 18th century. This project has measured every outline of each silhouette.
+          </p>
+          <div style="flex: 1 1 300px; max-width: 380px; margin-left: 40px;">
+            <img src="https://www.thehistoryblog.com/wp-content/uploads/2023/03/Silhouette-machine.jpg" alt="Featured silhouette" style="width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block;">
+          </div>
+        </div>
+
+        <section class="sec">
+          <h2>Do they look similar to you?</h2>
+
+          <p class="sub">
+            A glimpse of the collection. Shuffle and see for yourself.
+          </p>
+
+          <div class="row">
+            <div class="strip" id="s-all" style="flex:1"></div>
+
+            <div>
+              <button class="rb" id="b-all" aria-label="Shuffle" title="Shuffle">
+                &#8635;
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- NEW: Game lead-in -->
+        <div class="game-lead">
+          <p>You've just seen how many portraits there are. Now see for yourself: can you tell two near-identical faces apart?</p>
+          <div class="divider"></div>
+          <p>Play the memory game below. The closer a face sits to its group's average, the harder it is to find its match.</p>
+        </div>
+
+      </div>
+
+      <section class="game">
+        <div class="in">
+          <h2>Memory game</h2>
+
+          <p class="sub">
+            Flip two cards. Find the match. The closer a face sits to the center of its group, the more it looks like everyone else. Difficulty is distance from the center.
+          </p>
+
+          <div class="gl">
+            <div class="gm">
+              <div class="board" id="board"></div>
+
+              <div class="sc">
+                <span>Moves</span>
+                <b id="sc">0</b>
+              </div>
+
+              <p class="st" id="st" role="status"></p>
+            </div>
+
+            <div class="ct">
+              <button class="pill go" id="go">Start</button>
+
+              <button class="pill on" data-l="easy">
+                Easy
+                <small>Most distinctive. Hard to miss!</small>
+              </button>
+
+              <button class="pill" data-l="medium">
+                Medium
+                <small>Closing in towards the average.</small>
+              </button>
+
+              <button class="pill" data-l="hard">
+                Hard
+                <small>Closest to the average. Tricky!</small>
+              </button>
+            </div>
+          </div>
+        </div      </section>
+
+      <div class="foot">
+        <h2 style="color: var(--pl);">Look again.</h2>
+
+        <div class="strip" id="s-foot"></div>
+
+        <p style="color: var(--pl);">
+          <b>Guess what?</b>
+          This is more than a memory game. There&rsquo;s a whole process behind it. See how it was built on the
+          <a href="#process" style="color: var(--br);">process page</a>.
+        </p>
+      </div>
+    </main>
+
+    <main id="process" hidden>
+      <div class="in sec pc">
+        <h2>Process</h2>
+
+        <p class="sub">
+          How 1,833 silhouettes became a memory game.
+        </p>
+
+        <h3>The data</h3>
+
+        <p>
+          The collection has
+          <b>1,833 silhouettes</b>.
+          To compare their shapes, we traced the edge of each one and recorded
+          <b>473 points</b>
+          along it. Every point has an x and a y, so each portrait turns into a list of 946 numbers. Two portraits with similar lists have similar outlines.
+        </p>
+
+        <h3>K-means, in plain words</h3>
+
+        <p>
+          K-means sorts things into
+          <b>k clusters</b>
+          without being told what the clusters or the groups are. We chose k = 6.
+        </p>
+
+        <ol>
+          <li>Drop 6 centers at random spots.</li>
+          <li>Give every silhouette to its nearest center.</li>
+          <li>Move each center to the average of its cluster.</li>
+          <li>Repeat until nothing moves.</li>
+        </ol>
+
+        <p>
+          Each center ends up as the cluster&rsquo;s
+          <b>average silhouette</b>.
+          Every silhouette gets one useful number: its distance from its own center.
+        </p>
+
+        <div class="fig" id="fig-all"></div>
+
+        <p class="fc">
+          Each dot is a silhouette, colored by cluster. The dark ring is the cluster&rsquo;s center. A 946-number outline can&rsquo;t be drawn flat, so dots sit at their true distance from the center, and the direction is only there to spread them out.
+        </p>
+
+        <!-- MOVED HERE: Six clusters section -->
+        <h3>Six clusters. 1,833 silhouettes.</h3>
+
+        <p class="sub">
+          A simple algorithm sorted every outline into six groups by shape. The big oval is each group's average profile: dozens of portraits stacked into one. Below them, are four representative silhouettes.
+        </p>
+
+        <div class="groups" id="groups"></div>
+
+        <h3>How the game was made</h3>
+
+        <p>
+          We used that distance to set the difficulty. Inside each cluster, we split the silhouettes into thirds by how far they are from the center. Here is one cluster.
+        </p>
+
+        <div class="tiers">
+          <div>
+            <h4>Easy</h4>
+            <div id="t-easy"></div>
+
+            <p>
+              The
+              <b>farthest third</b>.
+              These sit far from the center, so they look unlike the average face. Unusual shapes are easy to spot and easy to remember.
+            </p>
+          </div>
+
+          <div>
+            <h4>Medium</h4>
+            <div id="t-medium"></div>
+
+            <p>
+              The
+              <b>middle third</b>.
+              A little closer to the center. The shapes start to resemble each other, so you have to look harder.
+            </p>
+          </div>
+
+          <div>
+            <h4>Hard</h4>
+            <div id="t-hard"></div>
+
+            <p>
+              The
+              <b>closest third</b>.
+              Right next to the center, so each one is almost the average silhouette. Near-identical. Every pair in a Hard game comes from one cluster.
+            </p>
+          </div>
+        </div>
+
+        <p>
+          Each game draws its cards from one level and shows every silhouette twice. Your job is to find the match.
+        </p>
+
+        <!-- NEW: Thank you section -->
+        <div class="thanks">
+          <p>Thank you for playing. Perhaps they never looked quite as similar as we thought!</p>
+          <a href="#main">Back to the main page</a>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // ===== REPRESENTATIVE SILHOUETTES (from sheet_map.json ranks) =====
+      var REPS = {
+        0: ['edanmdm:npg_S_NPG.2002.184.1040', 'edanmdm:npg_S_NPG.2002.184.1048', 'edanmdm:npg_S_NPG.2002.184.1044', 'edanmdm:npg_S_NPG.2002.184.1064'],
+        1: ['edanmdm:npg_S_NPG.2002.184.956', 'edanmdm:npg_S_NPG.2002.184.391', 'edanmdm:npg_S_NPG.2002.184.966', 'edanmdm:npg_S_NPG.2002.184.797'],
+        2: ['edanmdm:npg_S_NPG.2002.184.1203', 'edanmdm:npg_S_NPG.2002.184.1603', 'edanmdm:npg_S_NPG.2002.184.950', 'edanmdm:npg_S_NPG.2002.184.2'],
+        3: ['edanmdm:npg_S_NPG.2002.184.1083', 'edanmdm:npg_S_NPG.2002.184.307', 'edanmdm:npg_S_NPG.2002.184.1338', 'edanmdm:npg_S_NPG.2002.184.478'],
+        4: ['edanmdm:npg_S_NPG.2002.184.262', 'edanmdm:npg_S_NPG.2002.184.522', 'edanmdm:npg_S_NPG.2002.184.1427', 'edanmdm:npg_S_NPG.2002.184.134'],
+        5: ['edanmdm:npg_S_NPG.2002.184.1027', 'edanmdm:npg_S_NPG.2002.184.935', 'edanmdm:npg_S_NPG.2002.184.684', 'edanmdm:npg_S_NPG.2002.184.803']
+      };
+
+      var DESCS = {
+        0: 'Women with hair piled high, trimmed with flowers and leaves.\nTiny cluster, tight around center.',
+        1: 'Wide-brimmed, feathered hats among soft updos.\nLarge cluster, spread out.',
+        2: 'Men with long queues tied back with a ribbon.\nMedium cluster, spread out.',
+        3: 'Men with short, smooth hair and plain collars.\nLargest cluster, spread out.',
+        4: 'Small rounded heads with cropped hair and slim necks.\nMedium cluster, tight around center.',
+        5: 'Men in tall, flat-topped hats with a short brim.\nMedium cluster, spread out.'
+      };
+
+      var LV = {
+        easy: { c: 4, p: 8 },
+        medium: { c: 4, p: 8 },
+        hard: { c: 4, p: 8 }
+      },
+      TI = {
+        easy: 2,
+        medium: 1,
+        hard: 0
+      };
+
+      var data = [],
+        tiers,
+        level = 'easy',
+        S = null,
+        groupsRendered = false,
+        $ = function (i) {
+          return document.getElementById(i);
+        };
+
+      function sh(a) {
+        a = a.slice();
+
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.random() * (i + 1) | 0,
+            t = a[i];
+
+          a[i] = a[j];
+          a[j] = t;
+        }
+
+        return a;
+      }
+
+      function pk(a, n) {
+        return sh(a).slice(0, n);
+      }
+
+      function ov(d) {
+        return '<span class="ov"><img alt="Silhouette portrait" src="' + d.image + '" onerror="this.parentElement.remove()"></span>';
+      }
+
+      function grp(a, k) {
+        var o = {};
+
+        a.forEach(function (d) {
+          (o[d[k]] = o[d[k]] || []).push(d);
+        });
+
+        return o;
+      }
+
+      function tier() {
+        var g = grp(data, 'cluster');
+
+        tiers = {
+          easy: [],
+          medium: [],
+          hard: []
+        };
+
+        Object.keys(g).forEach(function (c) {
+          var it = g[c].slice().sort(function (a, b) {
+            return a.distance - b.distance;
+          }),
+          t = Math.ceil(it.length / 3);
+
+          tiers.hard = tiers.hard.concat(it.slice(0, t));
+          tiers.medium = tiers.medium.concat(it.slice(t, 2 * t));
+          tiers.easy = tiers.easy.concat(it.slice(2 * t));
+        });
+      }
+
+      function choose(lv, n) {
+        var pool = tiers[lv];
+
+        if (lv === 'hard') {
+          var g = grp(pool, 'cluster'),
+            ks = Object.keys(g),
+            big = ks.filter(function (k) {
+              return g[k].length >= n;
+            });
+
+          if (big.length)
+            return pk(g[big[Math.random() * big.length | 0]], n);
+
+          var b = ks.sort(function (x, y) {
+            return g[y].length - g[x].length;
+          })[0],
+          ch = g[b].slice();
+
+          return ch.concat(pk(pool.filter(function (d) {
+            return ch.indexOf(d) < 0;
+          }), n - ch.length));
+        }
+
+        if (lv === 'easy') {
+          var g2 = grp(sh(pool), 'cluster'),
+            k2 = sh(Object.keys(g2)),
+            out = [],
+            i = 0;
+
+          while (out.length < n && k2.length) {
+            var k = k2[i % k2.length];
+
+            if (g2[k].length)
+              out.push(g2[k].pop());
+            else
+              k2.splice(i % k2.length, 1);
+
+            i++;
+          }
+
+          return out;
+        }
+
+        return pk(pool, n);
+      }
+
+      function strip() {
+        $('s-all').innerHTML = pk(data, 10).map(ov).join('');
+      }
+
+      function lanes() {
+        document.querySelectorAll('.lane').forEach(function (l) {
+          var h = pk(data, 14).map(ov).join('');
+          l.innerHTML = h + h;
+        });
+      }
+
+      function cp(a) {
+        return '<span class="ov cp big">' + a.map(function (d) {
+          return '<img alt="" src="' + d.image + '" onerror="this.parentElement.remove()">';
+        }).join('') + '</span>';
+      }
+
+      function proc() {
+        var g = grp(data, 'cluster'), ks = Object.keys(g).sort(),
+            col = ['#5b1126', '#c9a24a', '#2f5d62', '#b4552d', '#6a4c93', '#3d7a4e'],
+            mx = Math.max.apply(null, data.map(function (d) { return d.distance; })) || 1,
+            GA = 2.39996;
+
+        function ctr(x, y, r) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#14110e" stroke="#d4af58" stroke-width="3"/>'; }
+
+        var s = '<svg viewBox="0 0 900 540" role="img" aria-label="Scatter of silhouettes in six clusters">';
+
+        ks.forEach(function (k, i) {
+          var cx = 150 + 300 * (i % 3), cy = 140 + 250 * (i / 3 | 0), R = 112;
+          s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="#b9ae93" stroke-dasharray="4 5"/>';
+          g[k].forEach(function (d, j) {
+            var a = j * GA + i, r = d.distance / mx * R;
+            s += '<circle cx="' + (cx + r * Math.cos(a)).toFixed(1) + '" cy="' + (cy + r * Math.sin(a)).toFixed(1) + '" r="3.4" fill="' + col[i % 6] + '" fill-opacity=".8"/>';
+          });
+          s += ctr(cx, cy, 7) + '<text x="' + cx + '" y="' + (cy + R + 22) + '" text-anchor="middle" font-family="IM Fell English,serif" font-style="italic" font-size="19" fill="#14110e">Cluster ' + (i + 1) + '</text>';
+        });
+
+        $('fig-all').innerHTML = s + '</svg>';
+
+        var big = ks.slice().sort(function (a, b) { return g[b].length - g[a].length; })[0],
+            it = g[big].slice().sort(function (a, b) { return a.distance - b.distance; }),
+            n = it.length, t = Math.ceil(n / 3),
+            md = it[n - 1].distance || 1, sc = 122 / md,
+            r1 = ((it[t - 1].distance + it[t].distance) / 2) * sc,
+            r2 = ((it[2 * t - 1].distance + it[Math.min(2 * t, n - 1)].distance) / 2) * sc;
+
+        function ring(r) { return 'M' + (150 - r) + ',150a' + r + ',' + r + ' 0 1,0 ' + 2 * r + ',0a' + r + ',' + r + ' 0 1,0 ' + (-2 * r) + ',0'; }
+
+        ['easy', 'medium', 'hard'].forEach(function (lv) {
+          var reg = lv === 'easy' ? ring(136) + ring(r2) : lv === 'medium' ? ring(r2) + ring(r1) : ring(r1),
+              o = '<svg viewBox="0 0 300 300"><path d="' + reg + '" fill="#d4af58" fill-opacity=".35" fill-rule="evenodd" stroke="#5b1126" stroke-width="2.5" stroke-dasharray="6 4"/>';
+          it.forEach(function (d, j) {
+            var tr = j < t ? 'hard' : j < 2 * t ? 'medium' : 'easy', on = tr === lv, a = j * GA, r = d.distance * sc;
+            o += '<circle cx="' + (150 + r * Math.cos(a)).toFixed(1) + '" cy="' + (150 + r * Math.sin(a)).toFixed(1) + '" r="' + (on ? 4.4 : 2.6) + '" fill="' + (on ? '#5b1126' : '#bdb4a0') + '"/>';
+          });
+          $('t-' + lv).innerHTML = o + ctr(150, 150, 7) + '</svg>';
+        });
+      }
+
+      function groups() {
+        var g = grp(data, 'cluster');
+        var ks = Object.keys(g).sort(function(a,b){return a-b;});
+        $('groups').innerHTML = ks.map(function (c, i) {
+          var it = g[c].slice().sort(function (a, b) { return a.distance - b.distance; });
+          var avgHtml = cp(pk(g[c], Math.min(24, g[c].length)));
+          var repIds = REPS[c] || [];
+          var repsHtml = repIds.map(function(id) {
+            var d = it.find(function(x) { return x.id === id; });
+            if (!d) { d = data.find(function(x) { return x.id === id; }); }
+            return d ? '<span class="ov rep"><img alt="" src="' + d.image + '" onerror="this.parentElement.remove()"></span>' : '';
+          }).join('');
+          var desc = DESCS[c] || '';
+          var descHtml = desc ? '<div class="desc">' + desc.replace(/\n/g, '<br>') + '</div>' : '';
+          return '<div>' +
+            '<div class="ring"><span class="ring-dot"></span></div>' +
+            avgHtml +
+            '<div class="reps-grid">' + repsHtml + '</div>' +
+            '<b>Cluster ' + (i + 1) + '</b>' +
+            descHtml +
+            '</div>';
+        }).join('');
+        var composites = $('groups').querySelectorAll('.cp img');
+        composites.forEach(function(img) { var m = new Image(); m.src = img.src; });
+      }
+
+      var BK = '<svg viewBox="0 0 100 125"><path fill="currentColor" d="M30,40C36,22 52,12 68,16C78,24 80,36 78,46C88,56 80,62 83,68C78,71 81,75 77,79C80,88 72,92 66,98L66,108L90,125L8,125L22,108L27,90L22,62Z"/></svg>';
+
+      function msg(t) { $('st').innerHTML = t || ''; }
+      function best() { try { return +localStorage.getItem('sb-' + level) || 0; } catch (e) { return 0; } }
+
+      function start() {
+        var c = LV[level], it = choose(level, c.p), deck = [];
+        it.forEach(function (d, i) { deck.push({ p: i, d: d }, { p: i, d: d }); });
+        deck = sh(deck);
+        $('board').classList.remove('win');
+        S = { mv: 0, m: 0, n: it.length, a: null, lock: true };
+        $('sc').textContent = 0; msg('Loading...');
+        var B = $('board');
+        B.style.gridTemplateColumns = 'repeat(' + c.c + ',1fr)'; B.innerHTML = '';
+        Promise.all(it.map(function (d) { return new Promise(function (r) { var m = new Image(); m.onload = m.onerror = r; m.src = d.image; }); })).then(function () {
+          deck.forEach(function (x) {
+            var b = document.createElement('button');
+            b.className = 'card'; b.setAttribute('aria-label', 'Hidden card');
+            b.innerHTML = '<i><u class="bk">' + BK + '</u><u class="fr">' + ov(x.d) + '</u></i>';
+            b.onclick = function () { flip(b, x.p); };
+            B.appendChild(b);
+          });
+          var cards = B.querySelectorAll('.card'); cards.forEach(function (card) { card.classList.add('f'); });
+          setTimeout(function () {
+            cards.forEach(function (card) { card.classList.remove('f'); });
+            S.lock = false;
+            var bs = best();
+            msg(bs ? 'Best on this level: ' + bs + ' moves.' : 'Find all ' + S.n + ' pairs.');
+          }, 2000);
+        });
+      }
+
+      function flip(el, p) {
+        if (!S || S.lock || el.classList.contains('f') || el.classList.contains('m')) return;
+        el.classList.add('f');
+        if (!S.a) { S.a = { el: el, p: p }; return; }
+        S.mv++; $('sc').textContent = S.mv;
+        var a = S.a; S.a = null;
+        if (a.p === p) {
+          [a.el, el].forEach(function (x) { x.classList.remove('f'); x.classList.add('m'); x.disabled = true; });
+          if (++S.m === S.n) {
+            try { var b = best(); if (!b || S.mv < b) localStorage.setItem('sb-' + level, S.mv); } catch (e) {}
+            $('board').classList.add('win');
+            msg('Cleared in ' + S.mv + ' moves. <button id="ag">Play again</button>');
+            $('ag').onclick = start;
+          }
+        } else {
+          S.lock = true;
+          setTimeout(function () { a.el.classList.remove('f'); el.classList.remove('f'); S.lock = false; }, 1000);
+        }
+      }
+
+      function route() {
+        var p = location.hash === '#process';
+
+        $('main').hidden = p;
+        $('process').hidden = !p;
+        $('n1').classList.toggle('on', !p);
+        $('n2').classList.toggle('on', p);
+
+        if (p) {
+          scrollTo(0, 0);
+          if (!groupsRendered) {
+            groups();
+            groupsRendered = true;
+          }
+          proc();
+        }
+      }
+
+      function init() {
+        $('b-all').onclick = strip;
+        $('go').onclick = start;
+
+        document.querySelectorAll('[data-l]').forEach(function (b) {
+          b.onclick = function () {
+            level = b.dataset.l;
+
+            document.querySelectorAll('[data-l]').forEach(function (x) {
+              x.classList.toggle('on', x === b);
+            });
+
+            start();
+          };
+        });
+
+        strip();
+        lanes();
+        groups();
+
+        $('s-foot').innerHTML = pk(data, 5).map(ov).join('');
+
+        msg('Choose a level. Hit Start.');
+        proc();
+
+        var c = LV.easy,
+          B = $('board');
+
+        B.style.gridTemplateColumns = 'repeat(' + c.c + ',1fr)';
+        B.innerHTML = Array(c.p * 2).join('<button class="card" aria-label="Hidden card"><i><u class="bk">' + BK + '</u><u class="fr"></u></i></button>');
+
+        window.onhashchange = route;
+        route();
+      }
+
+      (window.__DATA__ ? Promise.resolve(window.__DATA__) : fetch('data.json').then(function (r) {
+        return r.json();
+      })).then(function (r) {
+        data = r.filter(function (d) {
+          return d.image;
+        });
+
+        tier();
+        init();
+      }).catch(function () {
+        msg('Could not load data.json. Serve this folder with: python -m http.server');
+      });
+    </script>
+  </body>
+</html>
