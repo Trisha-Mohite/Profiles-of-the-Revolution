@@ -30,20 +30,20 @@ By transforming silhouette outlines into numerical representations and applying 
 
 ## Project Screenshots
 
-### 1. Main Website
-![Main website](Screenshots/01-homepage.png)
+### 1. Project Homepage
+![Project Homepage](Screenshots/Image01.png)
 
-### 2. Silhouette Collection
-![Silhouette collection](Screenshots/02-collection.png)
+### 2. Interactive Memory Game
+![Memory Game](Screenshots/Image02.png)
 
-### 3. Six Shape-Based Clusters
-![Cluster visualisation](Screenshots/03-clusters.png)
+### 3. Data and Methodology
+![Data and Methodology](Screenshots/Image03.png)
 
-### 4. Interactive Memory Game
-![Memory game](Screenshots/04-memory-game.png)
+### 4. Six Silhouette Clusters
+![Silhouette Clusters](Screenshots/Image04.png)
 
-### 5. Methodology and Distance-Based Difficulty
-![Methodology](Screenshots/05-methodology.png)
+### 5. Game Difficulty and Distance
+![Game Difficulty](Screenshots/Image05.png)
 
 ## Methodology
 
