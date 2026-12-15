@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Do all these people look the same?</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@500;700&family=IM+Fell+English:ital@0;1&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+      :root {
+        --ink: #14110e;
+        --pl: #e6e1d4;
+        --br: #d4af58;
+        --ox: #5b1126;
+        --h: "Antonio", "Arial Narrow", sans-serif;
+        --s: "Source Serif 4", Georgia, serif;
+        --f: "IM Fell English", Georgia, serif;
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body { height: 100%; overflow: hidden; margin: 0; }
+
+      body {
+        background: var(--pl);
+        color: var(--ink);
+        font: 1.05rem/1.6 var(--s);
+      }
+
+      .ov {
+        display: block;
+        position: relative;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 3px solid var(--br);
+        background: var(--pl);
+        aspect-ratio: 4/5;
+        box-shadow: 0 0 0 2px var(--ink);
+      }
+
+      .ov img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+      .cp img { position: absolute; inset: 0; opacity: .35; mix-blend-mode: multiply; }
+      .cp { background: var(--pl); border: 3px solid var(--br); box-shadow: 0 0 0 2px var(--ink); }
+
+      /* Centered content wrapper for all slides */
+      .content {
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 24px;
+        box-sizing: border-box;
+      }
+
+      /* Page transition system */
+      .page-wrapper { position: relative; width: 100%; height: 100vh; overflow: hidden; }
+
+      .page {
+        position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        display: flex; flex-direction: column;
+        opacity: 0; visibility: hidden; transform: translateX(40px);
+        transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                    transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                    visibility 0.5s;
+        pointer-events: none;
+      }
+
+      .page.active { opacity: 1; visibility: visible; transform: translateX(0); pointer-events: auto; z-index: 10; }
+      .page.prev { transform: translateX(-40px); z-index: 5; }
+
+      .page-content { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+
+      @media (prefers-reduced-motion: reduce) { .page { transition: none; } }
+
+      /* ===== PAGE 0: TITLE/INTRO ===== */
+      .page-header {
+        background: radial-gradient(ellipse at 50% 15%, #82203f, #5b1126 55%, #34071a);
+        min-height: 100vh;
+        display: flex; flex-direction: column; justify-content: center; align-items: center;
+        position: relative; overflow: hidden; padding: 20px;
+      }
+
+      .page-header::before {
+        content: ""; position: absolute; inset: 0; z-index: 0;
+        pointer-events: none;
+        background: url('Reference.jpg') center top / 460px auto repeat;
+        mix-blend-mode: screen; opacity: .4;
+      }
+
+      .page-header::after {
+        content: ""; position: absolute; inset: 0; z-index: 1;
+        pointer-events: none;
+        background: repeating-linear-gradient(105deg, rgba(255,255,255,.035) 0 2px, transparent 2px 6px);
+      }
+
+      /* Portrait wall - computed grid */
+      .portrait-wall {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .wall-row {
+        position: absolute;
+        left: 0;
+        right: 0;
+        display: flex;
+        gap: var(--wall-gap, 24px);
+        width: max-content;
+        animation: marquee var(--marquee-dur, 120s) linear infinite;
+        will-change: transform;
+      }
+
+      .wall-row .ov {
+        width: var(--ov-w, 110px);
+        height: var(--ov-h, 137.5px);
+        flex-shrink: 0;
+        transition: transform .25s;
+      }
+
+      .wall-row .ov:hover { transform: scale(1.18) rotate(-3deg); z-index: 10; }
+
+      @keyframes marquee {
+        to { transform: translateX(-50%); }
+      }
+
+      .title {
+        position: relative; z-index: 5;
+        width: min(820px, 90%);
+        background: var(--pl); border: 4px solid var(--br);
+        box-shadow: 0 0 0 3px var(--ink), 16px 16px 0 3px #1f050d;
+        padding: 30px 34px 26px; text-align: center; margin: 0 auto;
+      }
+
+      .title h1 {
+        font: 700 clamp(2.6rem, 9.5vw, 6.4rem)/.92 var(--h);
+        text-transform: uppercase; margin: 0 0 14px; letter-spacing: -.005em;
+      }
+      .title h1 span { color: var(--ox); }
+      .title p { margin: 0; font: italic 1.3rem/1.35 var(--f); max-width: 560px; text-align: center; margin-left: auto; margin-right: auto; }
+
+      /* Bottom bar for page 0: arrows, dots, caption */
+      .page-header .page-nav,
+      .page-header .page-footer {
+        position: absolute;
+        bottom: clamp(16px, 2vh, 24px);
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 20;
+        width: 100%;
+        pointer-events: auto;
+      }
+
+      .page-header .page-nav {
+        background: rgba(20, 17, 14, 0.75);
+        padding: clamp(10px, 1.5vh, 14px) clamp(20px, 3vw, 30px);
+        border-radius: clamp(24px, 3vw, 32px);
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: clamp(8px, 1vh, 12px);
+      }
+
+      .page-header .page-footer {
+        font: italic clamp(0.75rem, 1vw, 0.9rem) var(--f);
+        color: #f3ecdc;
+        opacity: 1;
+        background: rgba(20, 17, 14, 0.75);
+        padding: clamp(6px, 1vh, 10px) clamp(16px, 2vw, 24px);
+        border-radius: clamp(20px, 2.5vw, 28px);
+      }
+
+      .page-header .page-nav .nav-btn { background: #f3ecdc; color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+      .page-header .page-nav .nav-btn:hover { background: var(--br); color: var(--pl); }
+      .page-header .page-nav .nav-btn:disabled { opacity: 0.4; }
+      .page-header .page-nav .page-indicator { background: #f3ecdc; opacity: 0.5; }
+      .page-header .page-nav .page-indicator.active { background: var(--br); opacity: 1; transform: scale(1.25); }
+
+      /* ===== CONTENT PAGE BASE - VERTICAL CENTERING ===== */
+      .page-content-wrapper { background: var(--pl); flex: 1; display: flex; flex-direction: column; }
+
+      .page-content {
+        flex: 1;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: clamp(20px, 3vh, 40px) 0;
+      }
+
+      .content {
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 24px;
+        box-sizing: border-box;
+        width: 100%;
+      }
+
+      @media (max-width: 760px) { .content { padding: 0 16px; } }
+
+      /* Typography */
+      h2 { font: 700 clamp(2rem, 6vw, 3.4rem)/.95 var(--h); text-transform: uppercase; margin: 0 0 8px; text-align: center; color: var(--ink); }
+      .sub { margin: 0 0 16px; font: italic 400 1.2rem/1.4 var(--f); max-width: 620px; text-align: center; margin-left: auto; margin-right: auto; color: var(--ink); }
+      h3 { font: 700 clamp(1.6rem, 4vw, 2.3rem)/1 var(--h); text-transform: uppercase; color: var(--ox); margin: 44px 0 12px; text-align: center; }
+      p { text-align: center; margin: 0 0 12px; line-height: 1.6; color: var(--ink); }
+      ol { max-width: 620px; margin: 16px auto; padding-left: 1.3em; text-align: left; line-height: 1.8; }
+      li { margin-bottom: 8px; }
+
+      /* ===== SCATTER PLOT ===== */
+      .fig { margin: 16px 0 8px; background: #f3ecdc; border: 3px solid var(--br); box-shadow: 0 0 0 2px var(--ink); padding: 10px; }
+      .fig svg { width: 100%; max-width: 900px; margin: 0 auto; height: auto; display: block; }
+      .fc { font: italic 400 1rem/1.4 var(--f); margin-top: 6px; text-align: center; color: var(--ink); }
+
+      /* ===== CLUSTERS GRID (Page 3) ===== */
+      .groups {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: clamp(6px, 1vw, 12px);
+        margin-top: clamp(8px, 1.5vh, 14px);
+        width: 100%;
+        justify-content: center;
+      }
+
+      .groups > div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: clamp(3px, 0.6vh, 6px);
+      }
+
+      .groups .ov { box-shadow: 0 0 0 2px var(--ink); }
+
+      /* Gold ring - filled dot like a hanging pin */
+      .groups .ring {
+        width: clamp(20px, 3vw, 32px);
+        height: clamp(20px, 3vw, 32px);
+        margin: 0 auto clamp(4px, 0.6vh, 8px);
+      }
+      .groups .ring-dot {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: var(--br);
+        box-shadow: 0 0 0 2px var(--ink), inset 0 -2px 4px rgba(0,0,0,0.3);
+      }
+
+      /* Cluster average composite - ghosted average profile on cream */
+      .groups .big {
+        width: clamp(70px, 10vw, 110px);
+        border-width: 3px;
+        margin-bottom: clamp(4px, 0.6vh, 8px);
+      }
+      .groups .cp {
+        background: #f3ecdc;
+        border: 3px solid var(--br);
+        box-shadow: 0 0 0 2px var(--ink);
+      }
+      .groups .cp img {
+        opacity: .25;
+        mix-blend-mode: multiply;
+      }
+
+      /* 2x2 grid for 4 representatives */
+      .groups .reps-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: clamp(3px, 0.5vw, 6px);
+        width: 100%;
+        margin-bottom: clamp(4px, 0.6vh, 8px);
+      }
+      .groups .rep {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4/5;
+        border-width: 2px;
+        box-shadow: 0 0 0 2px var(--ink);
+      }
+
+      .groups b { font: 500 clamp(0.8rem, 1vw, 0.95rem) var(--h); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ox); text-align: center; margin-top: clamp(6px, 0.8vh, 8px); }
+
+      /* Cluster description */
+      .groups .desc {
+        font: italic 400 clamp(0.8rem, 0.9vw, 0.9rem)/1.25 var(--f);
+        color: var(--ink);
+        text-align: center;
+        margin-top: clamp(4px, 0.5vh, 6px);
+        max-width: 100%;
+        line-height: 1.3;
+      }
+
+      @media (max-width: 760px) { .groups { grid-template-columns: repeat(3, 1fr); } }
+
+      /* ===== GAME PAGE ===== */
+      .page-game { background: radial-gradient(ellipse at 50% 0, #5b1126, #34071a 60%, #1f050d); color: var(--pl); }
+
+      .page-game::before {
+        content: ""; position: absolute; inset: 0; z-index: 0;
+        pointer-events: none; background: url('Reference.jpg') center top / 460px auto repeat;
+        mix-blend-mode: screen; opacity: .15;
+      }
+
+      .page-game .content { position: relative; z-index: 1; padding-top: clamp(40px, 6vh, 60px); padding-bottom: clamp(80px, 12vh, 120px); }
+
+      .page-game h2 {
+        background: linear-gradient(180deg, #f6e3a1, #d4af58 50%, #98731f);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        font-size: clamp(2rem, 7vw, 4rem);
+        line-height: 1.15;
+        padding-bottom: 0.1em;
+      }
+
+      .page-game .sub { color: #f3ecdc; }
+
+      .gl { display: flex; gap: clamp(24px, 4vw, 48px); flex-wrap: wrap; align-items: flex-start; justify-content: center; width: 100%; margin-top: clamp(16px, 2vh, 24px); }
+      .gm { flex: 1 1 480px; max-width: 560px; }
+      .ct { flex: 0 0 220px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: clamp(8px, 1vh, 16px); }
+
+      /* Board - fills container, grid columns set by JS */
+      .board { display: grid; gap: clamp(6px, 1vw, 10px); width: 100%; }
+
+      .card { position: relative; aspect-ratio: 1; border: 0; padding: 0; background: none; cursor: pointer; perspective: 700px; }
+      .card i { position: absolute; inset: 0; transition: transform .4s; transform-style: preserve-3d; }
+      .card.f i, .card.m i { transform: rotateY(180deg); }
+      .card u { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+
+      .bk { background: radial-gradient(circle at 50% 40%, #5b1126, #25060f); border: 2px solid var(--br); color: var(--br); position: relative; overflow: hidden; }
+      .bk svg { position: relative; z-index: 1; width: 46%; opacity: .6; }
+      .card:hover .bk { border-color: var(--pl); }
+
+      /* Flipped card face - muted parchment gold */
+      .fr { transform: rotateY(180deg); background: #cdbf94; padding: 7%; }
+      .fr .ov { width: 100%; box-shadow: none; }
+      .card.m .fr { background: #c9b98a; }
+      .card.m .ov { border-color: var(--ink); }
+      .card:focus-visible { outline: 3px solid #fff; }
+
+      .win .card { animation: wob .7s; }
+      @keyframes wob { 40% { transform: scale(1.08) rotate(3deg); } }
+
+      /* Moves counter & status under board */
+      .gm-info { margin-top: clamp(16px, 2vh, 20px); }
+      .sc { display: flex; gap: 10px; align-items: baseline; font: 1.1rem var(--f); }
+      .sc b { font: 700 2.5rem/1 var(--h); color: var(--br); }
+      .st { min-height: 1.8em; margin-top: clamp(10px, 1.5vh, 14px); font: italic 1rem var(--f); text-align: left; color: #f3ecdc; }
+
+      .pill { font: 600 1.05rem var(--s); text-align: left; padding: 8px 14px; border: 2px solid var(--br); border-radius: 12px; background: none; color: var(--pl); cursor: pointer; width: 100%; }
+      .pill small { display: block; font: italic .9rem var(--f); opacity: .8; font-weight: 400; }
+      .pill.on { background: #cdbf94; color: var(--ink); }
+
+      .go { background: var(--br); color: var(--ink); font: 700 1.3rem var(--h); text-transform: uppercase; text-align: center; margin-bottom: 8px; padding: 8px 14px; width: 100%; border: none; border-radius: 12px; cursor: pointer; }
+
+      .tg { display: flex; gap: 12px; align-items: center; margin-top: 8px; font: italic .9rem/1.3 var(--f); opacity: .9; }
+      .tg svg { width: 72px; flex: none; }
+
+      /* Page 4 (game) specific nav/footer overrides */
+      .page[data-page="4"] ~ .page-nav .page-indicator.active { background: #f3ecdc; }
+      .page[data-page="4"] ~ .page-footer { color: #d4af58; opacity: 0.85; bottom: clamp(14px, 2vh, 20px); }
+
+      /* ===== HOW IT WAS MADE ===== */
+      .pc { max-width: none; width: 100%; }
+      .pc h3 { font: 700 clamp(1.6rem, 4vw, 2.3rem)/1 var(--h); text-transform: uppercase; margin: 32px 0 12px; color: var(--ox); text-align: center; }
+
+      .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 22px 0; justify-content: center; }
+      .tiers > div { display: flex; flex-direction: column; align-items: center; }
+      .tiers h4 { font: 700 1.7rem var(--h); text-transform: uppercase; margin: 0 0 6px; color: var(--ox); text-align: center; }
+      .tiers p { font-size: .95rem; margin: 8px 0 0; text-align: center; }
+      .tiers svg { width: 100%; max-width: 300px; aspect-ratio: 1; margin: 0 auto; display: block; background: #f3ecdc; border: 2px solid var(--ink); }
+
+      @media (max-width: 760px) {
+        .tiers { grid-template-columns: 1fr; }
+        .gl { flex-direction: column; align-items: center; }
+        .ct { flex: none; width: 100%; align-items: center; }
+      }
+
+      /* ===== NAVIGATION ===== */
+      .page-nav {
+        position: fixed; bottom: clamp(20px, 3vh, 30px); left: 50%; transform: translateX(-50%);
+        display: flex; align-items: center; gap: 16px; z-index: 100; pointer-events: auto;
+      }
+
+      .nav-btn {
+        background: var(--ink); color: var(--pl); border: none;
+        width: clamp(48px, 6vw, 56px); height: clamp(48px, 6vw, 56px);
+        border-radius: 50%; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+        transition: background 0.2s, transform 0.2s;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      }
+      .nav-btn:hover { background: var(--ox); transform: scale(1.05); }
+      .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
+      .nav-btn svg { width: clamp(22px, 3vw, 28px); height: clamp(22px, 3vw, 28px); }
+
+      .page-indicators { display: flex; gap: clamp(6px, 1vw, 10px); }
+      .page-indicator {
+        width: clamp(8px, 1vw, 12px); height: clamp(8px, 1vw, 12px);
+        border-radius: 50%; background: var(--br); opacity: 0.4;
+        transition: opacity 0.3s, transform 0.3s, background 0.3s;
+        border: none; cursor: pointer; padding: 0;
+      }
+      .page-indicator.active { opacity: 1; background: var(--ox); transform: scale(1.25); }
+
+      .page-footer {
+        position: fixed; bottom: clamp(6px, 1vh, 10px); left: 50%; transform: translateX(-50%);
+        font: italic clamp(0.75rem, 1vw, 0.9rem) var(--f);
+        color: var(--ox); opacity: 0.7; z-index: 100; pointer-events: none;
+      }
+
+      /* Fix for Process slides - body text left-aligned but centered column */
+      .page-content-wrapper:not(.page-game) .content > p:not(.sub):not(.fc),
+      .page-content-wrapper:not(.page-game) .content > ol {
+        text-align: left;
+      }
+      .page-content-wrapper:not(.page-game) .content > p:not(.sub):not(.fc) > b,
+      .page-content-wrapper:not(.page-game) .content > ol b {
+        font-weight: 600;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page-wrapper" id="pageWrapper">
+      <!-- Page 0: Title/Intro -->
+      <div class="page page-header active" data-page="0">
+        <div class="portrait-wall" id="portraitWall"></div>
+
+        <div class="title">
+          <h1>
+            Do all these people look the
+            <span>same?</span>
+          </h1>
+          <p>
+            1,833 portraits. Before cameras, this is how a face got saved. Did every sitter really look so similar?
+          </p>
+        </div>
+      </div>
+
+      <!-- Page 1: Process (Part 1) -->
+      <div class="page page-content-wrapper" data-page="1">
+        <div class="page-content">
+          <div class="content">
+            <h2>Process</h2>
+            <p class="sub">How 1,833 silhouettes became a memory game.</p>
+
+            <h3>The data</h3>
+            <p>
+              The collection has <b>1,833 silhouettes</b>.
+              To compare their shapes, we traced the edge of each one and recorded
+              <b>473 points</b> along it. Every point has an x and a y, so each portrait turns into a list of 946 numbers. Two portraits with similar lists have similar outlines.
+            </p>
+
+            <h3>K-means, in plain words</h3>
+            <p>
+              This project uses K-means Clustering algorithm. K-means sorts things into
+              <b>k clusters</b> without being told what the clusters or the groups are. We chose k = 6.
+            </p>
+
+            <ol>
+              <li>Drop 6 centers at random spots.</li>
+              <li>Give every silhouette to its nearest center.</li>
+              <li>Move each center to the average of its cluster.</li>
+              <li>Repeat until nothing moves.</li>
+            </ol>
+
+            <p>
+              Each center ends up as the cluster&rsquo;s <b>average silhouette</b>.
+              Every silhouette gets one useful number: its distance from its own center.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 2: Process (Part 2) - Scatter Plot -->
+      <div class="page page-content-wrapper" data-page="2">
+        <div class="page-content">
+          <div class="content">
+            <h2>Process</h2>
+            <p class="sub">How 1,833 silhouettes became a memory game.</p>
+
+            <div class="fig" id="fig-all"></div>
+            <p class="fc">
+              Each dot is a silhouette, colored by cluster. The dark ring is the cluster&rsquo;s center. A 946-number outline can&rsquo;t be drawn flat, so dots sit at their true distance from the center, and the direction is only there to spread them out.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 3: Six Clusters - VIEWPORT SIZED, NO SCROLL -->
+      <div class="page page-content-wrapper" data-page="3">
+        <div class="page-content">
+          <div class="content">
+            <h2>Six clusters. 1,833 silhouettes.</h2>
+            <p class="sub">
+              A simple algorithm sorted every outline into six groups by shape. The big oval is each group's average profile: dozens of portraits stacked into one. Below them, are four representative silhouettes closest to the center.
+            </p>
+
+            <div class="groups" id="groups"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 4: Memory Game -->
+      <div class="page page-game page-content-wrapper" data-page="4">
+        <div class="page-content">
+          <div class="content">
+            <h2>Memory game</h2>
+            <p class="sub">
+              Flip two cards. Find the match. The closer a face sits to the center of its group, the more it looks like everyone else. Difficulty is distance from the center.
+            </p>
+            <div class="gl">
+              <div class="gm">
+                <div class="board" id="board"></div>
+                <div class="gm-info">
+                  <div class="sc"><span>Moves</span><b id="sc">0</b></div>
+                  <p class="st" id="st" role="status"></p>
+                </div>
+              </div>
+              <div class="ct">
+                <button class="go" id="go">Click to Start</button>
+                <button class="pill on" data-l="easy">Easy<small>Most distinctive. Hard to miss!</small></button>
+                <button class="pill" data-l="medium">Medium<small>Closing in towards the average.</small></button>
+                <button class="pill" data-l="hard">Hard<small>Closest to the average. Tricky!</small></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 5: How the game was made -->
+      <div class="page page-content-wrapper" data-page="5">
+        <div class="page-content">
+          <div class="content">
+            <div class="pc">
+              <h3>How the game was made</h3>
+              <p>
+                We used that distance to set the difficulty. Inside each cluster, we split the silhouettes into thirds by how far they are from the center. Here is one cluster.
+              </p>
+              <div class="tiers">
+                <div>
+                  <h4>Easy</h4>
+                  <div id="t-easy"></div>
+                  <p>The <b>farthest third</b>. These sit far from the center, so they look unlike the average face. Unusual shapes are easy to spot and easy to remember.</p>
+                </div>
+                <div>
+                  <h4>Medium</h4>
+                  <div id="t-medium"></div>
+                  <p>The <b>middle third</b>. A little closer to the center. The shapes start to resemble each other, so you have to look harder.</p>
+                </div>
+                <div>
+                  <h4>Hard</h4>
+                  <div id="t-hard"></div>
+                  <p>The <b>closest third</b>. Right next to the center, so each one is almost the average silhouette. Near-identical. Every pair in a Hard game comes from one cluster.</p>
+                </div>
+              </div>
+              <p>Each game draws its cards from one level and shows every silhouette twice. Your job is to find the match.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 6: Thank You -->
+      <div class="page page-content-wrapper" data-page="6">
+        <div class="page-content">
+          <div class="content">
+            <p style="font: italic clamp(1.8rem, 4vw, 3rem)/1.4 var(--f); color: var(--ox); text-align: center; margin: 0; max-width: 700px;">
+              Thank you
+            </p>
+            <p style="font: italic clamp(1rem, 2vw, 1.3rem)/1.6 var(--f); color: var(--ox); text-align: center; margin-top: 16px; max-width: 600px; opacity: 0.8;">
+              Smithsonian Revolutionary Era Silhouettes<br>
+              Data visualization &amp; memory game
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="page-nav" aria-label="Page navigation">
+      <button class="nav-btn" id="prevBtn" aria-label="Previous page" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="page-indicators" id="pageIndicators"></div>
+      <button class="nav-btn" id="nextBtn" aria-label="Next page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </nav>
+
+    <div class="page-footer">Smithsonian Revolutionary Era Silhouettes · Data visualization &amp; memory game</div>
+
+    <script>
+      (function () {
+        // ===== REPRESENTATIVE SILHOUETTES (from sheet_map.json ranks) =====
+        var REPS = {
+          0: ['edanmdm:npg_S_NPG.2002.184.1040', 'edanmdm:npg_S_NPG.2002.184.1048', 'edanmdm:npg_S_NPG.2002.184.1044', 'edanmdm:npg_S_NPG.2002.184.1064'],
+          1: ['edanmdm:npg_S_NPG.2002.184.956', 'edanmdm:npg_S_NPG.2002.184.391', 'edanmdm:npg_S_NPG.2002.184.966', 'edanmdm:npg_S_NPG.2002.184.797'],
+          2: ['edanmdm:npg_S_NPG.2002.184.1203', 'edanmdm:npg_S_NPG.2002.184.1603', 'edanmdm:npg_S_NPG.2002.184.950', 'edanmdm:npg_S_NPG.2002.184.2'],
+          3: ['edanmdm:npg_S_NPG.2002.184.1083', 'edanmdm:npg_S_NPG.2002.184.307', 'edanmdm:npg_S_NPG.2002.184.1338', 'edanmdm:npg_S_NPG.2002.184.478'],
+          4: ['edanmdm:npg_S_NPG.2002.184.262', 'edanmdm:npg_S_NPG.2002.184.522', 'edanmdm:npg_S_NPG.2002.184.1427', 'edanmdm:npg_S_NPG.2002.184.134'],
+          5: ['edanmdm:npg_S_NPG.2002.184.1027', 'edanmdm:npg_S_NPG.2002.184.935', 'edanmdm:npg_S_NPG.2002.184.684', 'edanmdm:npg_S_NPG.2002.184.803']
+        };
+
+        var DESCS = {
+          0: 'Women with hair piled high, trimmed with flowers and leaves.\nTiny cluster, tight around center.',
+          1: 'Wide-brimmed, feathered hats among soft updos.\nLarge cluster, spread out.',
+          2: 'Men with long queues tied back with a ribbon.\nMedium cluster, spread out.',
+          3: 'Men with short, smooth hair and plain collars.\nLargest cluster, spread out.',
+          4: 'Small rounded heads with cropped hair and slim necks.\nMedium cluster, tight around center.',
+          5: 'Men in tall, flat-topped hats with a short brim.\nMedium cluster, spread out.'
+        };
+
+        // IDs to skip in the wall (non-silhouette images)
+        var WALL_SKIP = [];
+
+        // ===== PAGE NAVIGATION =====
+        var pages = document.querySelectorAll('.page');
+        var currentPage = 0;
+        var totalPages = pages.length;
+        var prevBtn = document.getElementById('prevBtn');
+        var nextBtn = document.getElementById('nextBtn');
+        var indicatorsContainer = document.getElementById('pageIndicators');
+        var isTransitioning = false;
+
+        for (var i = 0; i < totalPages; i++) {
+          var btn = document.createElement('button');
+          btn.className = 'page-indicator' + (i === 0 ? ' active' : '');
+          btn.setAttribute('aria-label', 'Go to page ' + (i + 1));
+          btn.addEventListener('click', function(idx) { return function() { goToPage(idx); }; }(i));
+          indicatorsContainer.appendChild(btn);
+        }
+        var indicators = indicatorsContainer.querySelectorAll('.page-indicator');
+
+        function updateNav() {
+          prevBtn.disabled = currentPage === 0;
+          nextBtn.disabled = currentPage === totalPages - 1;
+          indicators.forEach(function(ind, i) { ind.classList.toggle('active', i === currentPage); });
+        }
+
+        function goToPage(pageIndex, direction) {
+          if (isTransitioning || pageIndex < 0 || pageIndex >= totalPages || pageIndex === currentPage) return;
+          isTransitioning = true;
+          var oldPage = pages[currentPage];
+          var newPage = pages[pageIndex];
+          var dir = direction || (pageIndex > currentPage ? 'next' : 'prev');
+          newPage.classList.remove('prev'); newPage.classList.add('active');
+          oldPage.classList.add(dir === 'next' ? 'prev' : 'active'); oldPage.classList.remove('active');
+          currentPage = pageIndex;
+          updateNav();
+          var content = newPage.querySelector('.page-content'); if (content) content.scrollTop = 0;
+          if (pageIndex === 4 && typeof initGame === 'function') { setTimeout(initGame, 300); }
+          setTimeout(function() { isTransitioning = false; }, 500);
+        }
+
+        function nextPage() { goToPage(currentPage + 1, 'next'); }
+        function prevPage() { goToPage(currentPage - 1, 'prev'); }
+
+        prevBtn.addEventListener('click', prevPage);
+        nextBtn.addEventListener('click', nextPage);
+
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextPage(); }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); prevPage(); }
+        });
+
+        var touchStartX = 0;
+        document.addEventListener('touchstart', function(e) { touchStartX = e.changedTouches[0].screenX; });
+        document.addEventListener('touchend', function(e) {
+          var diff = e.changedTouches[0].screenX - touchStartX;
+          if (Math.abs(diff) > 50) { if (diff > 0) prevPage(); else nextPage(); }
+        });
+
+        // ===== PORTRAIT WALL (Page 0) =====
+        // Exact layout per spec:
+        // - Bottom 110px reserved for carousel
+        // - Oval height h = clamp(120px, 15vh, 180px), width = 0.8 * h
+        // - First row top = 24px
+        // - rows = floor((H - 110 - 24 + 20) / (h + 20))
+        // - gap = ((H - 110 - 24) - rows * h) / (rows - 1)
+        // - First row top = 24px, last row bottom = H - 110
+        // - If rows <= 2, use h = 100px
+        // - Horizontal: same gap, rows extend past edges, every other row half-oval offset
+        // - Same horizontal animation speed for all rows
+        // - Skip WALL_SKIP IDs
+        function buildPortraitWall() {
+          var wall = document.getElementById('portraitWall');
+          if (!wall) return;
+          var W = window.innerWidth;
+          var H = window.innerHeight;
+
+          var bottomReserved = 110;
+          var topMargin = 24;
+
+          // Oval height: clamp(120px, 15vh, 180px)
+          var h = Math.max(120, Math.min(180, Math.round(0.15 * H)));
+          var w = Math.round(0.8 * h);
+
+          // Compute rows
+          var availableH = H - bottomReserved - topMargin;
+          var rows = Math.max(1, Math.floor((availableH + 20) / (h + 20)));
+
+          // If rows <= 2, use h = 100px and recompute
+          if (rows <= 2) {
+            h = 100;
+            w = Math.round(0.8 * h);
+            rows = Math.max(1, Math.floor((availableH + 20) / (h + 20)));
+          }
+
+          // Vertical gap between rows (exact fill)
+          var gap;
+          if (rows > 1) {
+            gap = Math.round(((availableH - rows * h) / (rows - 1)) * 100) / 100;
+          } else {
+            gap = 0;
+          }
+
+          // Row top positions: first at 24px, each subsequent at prev + h + gap
+          var rowTops = [];
+          for (var r = 0; r < rows; r++) {
+            rowTops.push(topMargin + r * (h + gap));
+          }
+
+          // Horizontal: same gap between ovals
+          var hGap = gap;
+          var colStep = w + hGap;
+
+          // Each row must extend at least one oval past both edges
+          // Duplicated for marquee: need 2 * W width + one oval on each side
+          var minCols = Math.ceil((2 * W + 2 * w) / colStep) + 1;
+
+          // CSS variables
+          wall.style.setProperty('--ov-w', w + 'px');
+          wall.style.setProperty('--ov-h', h + 'px');
+          wall.style.setProperty('--wall-gap', hGap + 'px');
+
+          // Build rows
+          wall.innerHTML = '';
+          var rowElements = [];
+          for (var r = 0; r < rows; r++) {
+            var row = document.createElement('div');
+            row.className = 'wall-row';
+            row.style.top = Math.round(rowTops[r]) + 'px';
+            // Every other row gets half-oval horizontal offset
+            if (r % 2 === 1) {
+              row.style.left = (-Math.round(w / 2) - Math.round(hGap / 2)) + 'px';
+            }
+            // Same animation duration for all rows
+            row.style.setProperty('--marquee-dur', '120s');
+            wall.appendChild(row);
+            rowElements.push(row);
+          }
+
+          // Store for population
+          wall.dataset.minCols = minCols;
+          wall.dataset.w = w;
+          wall.dataset.h = h;
+          wall.dataset.rows = rows;
+          wall._rowElements = rowElements;
+        }
+
+        function populatePortraitWall(data) {
+          var wall = document.getElementById('portraitWall');
+          if (!wall || !data || !data.length) return;
+          var rows = wall._rowElements || wall.querySelectorAll('.wall-row');
+          if (!rows.length) return;
+
+          var minCols = parseInt(wall.dataset.minCols, 10) || 20;
+
+          // Filter out WALL_SKIP IDs
+          var pool = data.filter(function(d) { return WALL_SKIP.indexOf(d.id) === -1; });
+          if (!pool.length) pool = data;
+
+          rows.forEach(function(row, r) {
+            var shuffled = sh(pool.slice());
+            var html = '';
+            for (var c = 0; c < minCols; c++) {
+              var d = shuffled[c % shuffled.length];
+              html += '<span class="ov"><img alt="Silhouette portrait" src="' + d.image + '"></span>';
+            }
+            // Duplicate once for seamless marquee loop
+            row.innerHTML = html + html;
+          });
+        }
+
+        // Rebuild on resize (debounced)
+        var resizeTimer;
+        window.addEventListener('resize', function() {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function() {
+            buildPortraitWall();
+            if (window.__DATA__) populatePortraitWall(window.__DATA__);
+          }, 100);
+        });
+
+        // ===== GAME & VISUALIZATION LOGIC =====
+        var LV = { easy: { c: 4, p: 8 }, medium: { c: 4, p: 8 }, hard: { c: 4, p: 8 } };
+        var data = [], tiers, level = 'easy', S = null,
+            $ = function (i) { return document.getElementById(i); };
+
+        function sh(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.random() * (i + 1) | 0, t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+        function pk(a, n) { return sh(a).slice(0, n); }
+        function ov(d) { return '<span class="ov"><img alt="Silhouette portrait" src="' + d.image + '"></span>'; }
+        function grp(a, k) { var o = {}; a.forEach(function (d) { (o[d[k]] = o[d[k]] || []).push(d); }); return o; }
+
+        function tier() {
+          var g = grp(data, 'cluster');
+          tiers = { easy: [], medium: [], hard: [] };
+          Object.keys(g).forEach(function (c) {
+            var it = g[c].slice().sort(function (a, b) { return a.distance - b.distance; }), t = Math.ceil(it.length / 3);
+            tiers.hard = tiers.hard.concat(it.slice(0, t));
+            tiers.medium = tiers.medium.concat(it.slice(t, 2 * t));
+            tiers.easy = tiers.easy.concat(it.slice(2 * t));
+          });
+        }
+
+        function choose(lv, n) {
+          var pool = tiers[lv];
+          if (lv === 'hard') {
+            var g = grp(pool, 'cluster'), ks = Object.keys(g), big = ks.filter(function (k) { return g[k].length >= n; });
+            if (big.length) return pk(g[big[Math.random() * big.length | 0]], n);
+            var b = ks.sort(function (x, y) { return g[y].length - g[x].length; })[0], ch = g[b].slice();
+            return ch.concat(pk(pool.filter(function (d) { return ch.indexOf(d) < 0; }), n - ch.length));
+          }
+          if (lv === 'easy') {
+            var g2 = grp(sh(pool), 'cluster'), k2 = sh(Object.keys(g2)), out = [], i = 0;
+            while (out.length < n && k2.length) {
+              var k = k2[i % k2.length];
+              if (g2[k].length) out.push(g2[k].pop()); else k2.splice(i % k2.length, 1);
+              i++;
+            }
+            return out;
+          }
+          return pk(pool, n);
+        }
+
+        function lanes() {
+          document.querySelectorAll('.lane').forEach(function (l) {
+            var h = pk(data, 14).map(ov).join('');
+            l.innerHTML = h + h;
+          });
+        }
+
+        function cp(a) {
+          return '<span class="ov cp big">' + a.map(function (d) { return '<img alt="" src="' + d.image + '">'; }).join('') + '</span>';
+        }
+
+        function proc() {
+          var g = grp(data, 'cluster'), ks = Object.keys(g).sort(),
+              col = ['#5b1126', '#c9a24a', '#2f5d62', '#b4552d', '#6a4c93', '#3d7a4e'],
+              mx = Math.max.apply(null, data.map(function (d) { return d.distance; })) || 1,
+              GA = 2.39996;
+
+          function ctr(x, y, r) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#14110e" stroke="#d4af58" stroke-width="3"/>'; }
+
+          var s = '<svg viewBox="0 0 900 540" role="img" aria-label="Scatter of silhouettes in six clusters">';
+
+          ks.forEach(function (k, i) {
+            var cx = 150 + 300 * (i % 3), cy = 140 + 250 * (i / 3 | 0), R = 112;
+            s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="#b9ae93" stroke-dasharray="4 5"/>';
+            g[k].forEach(function (d, j) {
+              var a = j * GA + i, r = d.distance / mx * R;
+              s += '<circle cx="' + (cx + r * Math.cos(a)).toFixed(1) + '" cy="' + (cy + r * Math.sin(a)).toFixed(1) + '" r="3.4" fill="' + col[i % 6] + '" fill-opacity=".8"/>';
+            });
+            s += ctr(cx, cy, 7) + '<text x="' + cx + '" y="' + (cy + R + 22) + '" text-anchor="middle" font-family="IM Fell English,serif" font-style="italic" font-size="19" fill="#14110e">Cluster ' + (i + 1) + '</text>';
+          });
+
+          $('fig-all').innerHTML = s + '</svg>';
+
+          var big = ks.slice().sort(function (a, b) { return g[b].length - g[a].length; })[0],
+              it = g[big].slice().sort(function (a, b) { return a.distance - b.distance; }),
+              n = it.length, t = Math.ceil(n / 3),
+              md = it[n - 1].distance || 1, sc = 122 / md,
+              r1 = ((it[t - 1].distance + it[t].distance) / 2) * sc,
+              r2 = ((it[2 * t - 1].distance + it[Math.min(2 * t, n - 1)].distance) / 2) * sc;
+
+          function ring(r) { return 'M' + (150 - r) + ',150a' + r + ',' + r + ' 0 1,0 ' + 2 * r + ',0a' + r + ',' + r + ' 0 1,0 ' + (-2 * r) + ',0'; }
+
+          ['easy', 'medium', 'hard'].forEach(function (lv) {
+            var reg = lv === 'easy' ? ring(136) + ring(r2) : lv === 'medium' ? ring(r2) + ring(r1) : ring(r1),
+                o = '<svg viewBox="0 0 300 300"><path d="' + reg + '" fill="#d4af58" fill-opacity=".35" fill-rule="evenodd" stroke="#5b1126" stroke-width="2.5" stroke-dasharray="6 4"/>';
+            it.forEach(function (d, j) {
+              var tr = j < t ? 'hard' : j < 2 * t ? 'medium' : 'easy', on = tr === lv, a = j * GA, r = d.distance * sc;
+              o += '<circle cx="' + (150 + r * Math.cos(a)).toFixed(1) + '" cy="' + (150 + r * Math.sin(a)).toFixed(1) + '" r="' + (on ? 4.4 : 2.6) + '" fill="' + (on ? '#5b1126' : '#bdb4a0') + '"/>';
+            });
+            $('t-' + lv).innerHTML = o + ctr(150, 150, 7) + '</svg>';
+          });
+        }
+
+        function groups() {
+          var g = grp(data, 'cluster');
+          var ks = Object.keys(g).sort(function(a,b){return a-b;});
+          $('groups').innerHTML = ks.map(function (c, i) {
+            var it = g[c].slice().sort(function (a, b) { return a.distance - b.distance; });
+            var avgHtml = cp(pk(g[c], Math.min(24, g[c].length)));
+            var repIds = REPS[c] || [];
+            var repsHtml = repIds.map(function(id) {
+              var d = it.find(function(x) { return x.id === id; });
+              if (!d) { d = data.find(function(x) { return x.id === id; }); }
+              return d ? '<span class="ov rep"><img alt="" src="' + d.image + '"></span>' : '';
+            }).join('');
+            var desc = DESCS[c] || '';
+            var descHtml = desc ? '<div class="desc">' + desc.replace(/\n/g, '<br>') + '</div>' : '';
+            return '<div>' +
+              '<div class="ring"><span class="ring-dot"></span></div>' +
+              avgHtml +
+              '<div class="reps-grid">' + repsHtml + '</div>' +
+              '<b>Cluster ' + (i + 1) + '</b>' +
+              descHtml +
+              '</div>';
+          }).join('');
+          var composites = $('groups').querySelectorAll('.cp img');
+          composites.forEach(function(img) { var m = new Image(); m.src = img.src; });
+        }
+
+        var BK = '<svg viewBox="0 0 100 125"><path fill="currentColor" d="M30,40C36,22 52,12 68,16C78,24 80,36 78,46C88,56 80,62 83,68C78,71 81,75 77,79C80,88 72,92 66,98L66,108L90,125L8,125L22,108L27,90L22,62Z"/></svg>';
+
+        function msg(t) { $('st').innerHTML = t || ''; }
+        function best() { try { return +localStorage.getItem('sb-' + level) || 0; } catch (e) { return 0; } }
+
+        function start() {
+          var c = LV[level], it = choose(level, c.p), deck = [];
+          it.forEach(function (d, i) { deck.push({ p: i, d: d }, { p: i, d: d }); });
+          deck = sh(deck);
+          $('board').classList.remove('win');
+          S = { mv: 0, m: 0, n: it.length, a: null, lock: true };
+          $('sc').textContent = 0; msg('Loading...');
+          var B = $('board');
+          B.style.gridTemplateColumns = 'repeat(' + c.c + ',1fr)'; B.innerHTML = '';
+          Promise.all(it.map(function (d) { return new Promise(function (r) { var m = new Image(); m.onload = m.onerror = r; m.src = d.image; }); })).then(function () {
+            deck.forEach(function (x) {
+              var b = document.createElement('button');
+              b.className = 'card'; b.setAttribute('aria-label', 'Hidden card');
+              b.innerHTML = '<i><u class="bk">' + BK + '</u><u class="fr">' + ov(x.d) + '</u></i>';
+              b.onclick = function () { flip(b, x.p); };
+              B.appendChild(b);
+            });
+            var cards = B.querySelectorAll('.card'); cards.forEach(function (card) { card.classList.add('f'); });
+            setTimeout(function () {
+              cards.forEach(function (card) { card.classList.remove('f'); });
+              S.lock = false;
+              var bs = best();
+              msg(bs ? 'Best on this level: ' + bs + ' moves.' : 'Find all ' + S.n + ' pairs.');
+            }, 2000);
+          });
+        }
+
+        function flip(el, p) {
+          if (!S || S.lock || el.classList.contains('f') || el.classList.contains('m')) return;
+          el.classList.add('f');
+          if (!S.a) { S.a = { el: el, p: p }; return; }
+          S.mv++; $('sc').textContent = S.mv;
+          var a = S.a; S.a = null;
+          if (a.p === p) {
+            [a.el, el].forEach(function (x) { x.classList.remove('f'); x.classList.add('m'); x.disabled = true; });
+            if (++S.m === S.n) {
+              try { var b = best(); if (!b || S.mv < b) localStorage.setItem('sb-' + level, S.mv); } catch (e) {}
+              $('board').classList.add('win');
+              msg('Cleared in ' + S.mv + ' moves. <button id="ag">Play again</button>');
+              $('ag').onclick = start;
+            }
+          } else {
+            S.lock = true;
+            setTimeout(function () { a.el.classList.remove('f'); el.classList.remove('f'); S.lock = false; }, 1000);
+          }
+        }
+
+        function initGame() {
+          lanes();
+          $('go').onclick = start;
+          document.querySelectorAll('[data-l]').forEach(function (b) {
+            b.onclick = function () {
+              level = b.dataset.l;
+              document.querySelectorAll('[data-l]').forEach(function (x) { x.classList.toggle('on', x === b); });
+              start();
+            };
+          });
+          groups();
+          msg('Choose a level. Hit Start.');
+          proc();
+          var c = LV.easy, B = $('board');
+          B.style.gridTemplateColumns = 'repeat(' + c.c + ',1fr)';
+          B.innerHTML = Array(c.p * 2).join('<button class="card" aria-label="Hidden card"><i><u class="bk">' + BK + '</u><u class="fr"></u></i></button>');
+        }
+
+        // Initialize on load
+        (window.__DATA__ ? Promise.resolve(window.__DATA__) : fetch('data.json').then(function (r) { return r.json(); })).then(function (r) {
+          data = r.filter(function (d) { return d.image; });
+          window.__DATA__ = data;
+          tier();
+          buildPortraitWall();
+          populatePortraitWall(data);
+          lanes();
+          groups();
+          proc();
+          initGame();
+        }).catch(function () { msg('Could not load data.json. Serve this folder with: python -m http.server'); });
+
+      })();
+    </script>
+  </body>
+</html>
