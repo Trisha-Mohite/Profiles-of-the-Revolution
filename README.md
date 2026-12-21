@@ -129,7 +129,7 @@ Python, Jupyter Notebook, NumPy, Pandas, Scikit-learn, SciPy, OpenCV, K-means cl
 
 ## AI Usage and Acknowledgement
 
-AI tools, including ChatGPT, were used as supplementary assistance during the development of this project.
+AI tools were used as supplementary assistance during the development of this project.
 
 Their use included:
 - Explaining programming concepts, computational methods and notebook outputs.
@@ -137,9 +137,11 @@ Their use included:
 - Supporting the organisation and refinement of written documentation and presentation materials.
 - Helping clarify the communication of analytical findings and interactive design decisions.
 
-AI assistance did not replace the author's research, methodological decisions, interpretation of results or evaluation of the final visualisation. Computational outputs and written content were reviewed against the project data and analysis.
+I guided the models with specific written instructions, and for revisions I gave tightly scoped prompts asking them to change only the listed items and to report exactly what they changed. I kept backups, tested the site in the browser, and reviewed outputs against the project data, deciding which suggestions to keep, change or reject. AI did not replace my research, methodological decisions, interpretation of results or evaluation of the final visualisation, and I remain responsible for the project's analysis and outcomes.
 
-The author remains responsible for the project's research, analytical decisions, interpretations and final outcomes.
+AI assistance did not replace my research, methodological decisions, interpretation of results or evaluation of the final visualisation. Computational outputs and written content were reviewed against the project data and analysis.
+
+
 
 ## Credits
 
